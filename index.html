@@ -1593,33 +1593,38 @@
 
     // 1. MASTER DHĀTU MATRIX RENDER & FILTER
     function renderMasterDhatus(dataset) {
-      const container = document.getElementById('masterDhatuCategoryList');
-      if (dataset.length === 0) {
-        container.innerHTML = `<p class="text-xs font-mono text-slate-400 p-4">No matching Dhātus found for your search query.</p>`;
-        return;
-      }
+  const container = document.getElementById('masterDhatuCategoryList');
+  if (dataset.length === 0) {
+    container.innerHTML = `<p class="text-xs font-mono text-slate-400 p-4">No matching Dhātus found for your search query.</p>`;
+    return;
+  }
 
-      container.innerHTML = dataset.map(cat => `
-        <div class="rounded-2xl bg-cosmic-panel/80 border border-cosmic-border p-5 space-y-3 shadow-lg">
-          <div class="flex items-center justify-between border-b border-cosmic-border pb-2">
-            <h3 class="text-sm font-bold text-cosmic-gold font-mono flex items-center gap-2">
-              <i class="fa-solid fa-folder-open text-cosmic-cyan"></i> ${cat.catName}
-            </h3>
-            <span class="text-[10px] font-mono text-slate-400">${cat.roots.length} Roots</span>
+  container.innerHTML = dataset.map(cat => `
+    <div class="rounded-2xl bg-cosmic-panel/80 border border-cosmic-border p-5 space-y-3 shadow-lg">
+      <div class="flex items-center justify-between border-b border-cosmic-border pb-2">
+        <h3 class="text-sm font-bold text-cosmic-gold font-mono flex items-center gap-2">
+          <i class="fa-solid fa-folder-open text-cosmic-cyan"></i> ${cat.catName}
+        </h3>
+        <span class="text-[10px] font-mono text-slate-400">${cat.roots.length} Roots</span>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
+        ${cat.roots.map(r => `
+          <div class="p-3 rounded-xl bg-cosmic-void border border-cosmic-border hover:border-cosmic-cyan transition-all font-mono space-y-1">
+            <div class="flex items-baseline justify-between gap-2">
+              <span class="text-base font-serif font-bold text-cosmic-cyan">${r.deva}</span>
+              ${r.gana ? `<span class="text-[10px] px-1.5 py-0.5 rounded bg-cosmic-panel border border-cosmic-border text-cosmic-gold">${r.gana}</span>` : ''}
+            </div>
+            <span class="text-[10px] text-cosmic-gold block font-semibold">${r.iast}</span>
+            <span class="text-[10px] text-slate-400 block truncate" title="${r.meaning}">${r.meaning}</span>
+            ${r.krtStems ? `<span class="text-[10px] text-slate-400 block"><strong class="text-slate-300">Kṛt:</strong> ${r.krtStems}</span>` : ''}
+            ${r.upasargas ? `<span class="text-[10px] text-slate-400 block"><strong class="text-cosmic-magenta">Upasargas:</strong> ${r.upasargas}</span>` : ''}
+            ${r.tracks ? `<span class="text-[10px] text-emerald-400 block pt-0.5">${r.tracks}</span>` : ''}
           </div>
-          <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-2.5">
-            ${cat.roots.map(r => `
-              <div class="p-2.5 rounded-xl bg-cosmic-void border border-cosmic-border hover:border-cosmic-cyan transition-all font-mono">
-                <span class="text-base font-serif font-bold text-cosmic-cyan block">${r.deva}</span>
-                <span class="text-[10px] text-cosmic-gold block font-semibold">${r.iast}</span>
-                <span class="text-[10px] text-slate-400 block truncate" title="${r.meaning}">${r.meaning}</span>
-              </div>
-            `).join('')}
-          </div>
-        </div>
-      `).join('');
-    }
-
+        `).join('')}
+      </div>
+    </div>
+  `).join('');
+}
     function filterMasterDhatus() {
       const query = document.getElementById('dhatuSearchInput').value.toLowerCase().trim();
       const selectedCat = document.getElementById('dhatuCategorySelect').value;
