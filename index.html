@@ -1637,6 +1637,101 @@
     }
 
     // 1. MASTER DHĀTU MATRIX RENDER & FILTER
+const DETAILED_DHATU_LESSONS = {
+  gam: {
+    gana: "Class 1 (Bhvādi) • Parasmaipada",
+    path1: [
+      "<strong>1. Root &amp; Class:</strong> Start with <code>√gam</code> (Class 1 / <em>bhvādi</em>).",
+      "<strong>2. Stem Change (Ādeśa):</strong> In the present system, <code>√gam</code> replaces its final consonant with <code>-cch-</code> → <code>gacch-</code> (unlike <code>√bhū → bhav-</code> via <em>guṇa</em>).",
+      "<strong>3. Vikaraṇa + Tiṅ Endings:</strong> Add thematic <code>-a-</code> to get stem <code>gaccha-</code>: 3sg <code>gacchati</code> (he/she/it goes), 1sg <code>gacchāmi</code> (I go), 3pl <code>gacchanti</code> (they go).",
+      "<strong>4. Other Tenses/Moods:</strong> Imperfect past <code>agacchat</code> (went), future <code>gamiṣyati</code> (will go), imperative <code>gaccha</code> / <code>gacchatu</code> (go / let him/her go)."
+    ],
+    path2: [
+      "<strong>Kṛt → Stem (Prātipadika):</strong> Infinitive <code>√gam + -tum → gantum</code> (to go), gerund <code>√gam + -tvā → gatvā</code> (having gone), past passive participle <code>√gam + -ta → gata</code> (gone), action noun <code>gati</code> (motion/path), agent noun <code>gantṛ</code> (goer), instrument/place noun <code>gamana</code> (going/travel).",
+      "<strong>Sup Case Endings:</strong> Nom. sg. <code>gatiḥ</code> (motion), Acc. sg. <code>gatim</code>, Nom. sg. masc. <code>gataḥ</code> (gone)."
+    ],
+    prefixes: [
+      { prefix: "ā-", form: "āgacchati", meaning: "he/she comes (toward/back)" },
+      { prefix: "upa-", form: "upagacchati", meaning: "he/she approaches (near)" },
+      { prefix: "ava-", form: "avagacchati", meaning: "he/she understands / grasps (down/into)" },
+      { prefix: "sam-", form: "saṅgacchate", meaning: "he/she meets / unites (together)" }
+    ]
+  }
+};
+
+function openDhatuLesson(catId, rootIdx) {
+  const cat = MASTER_DHATU_DATA.find(c => c.catId === catId);
+  const root = cat && cat.roots[rootIdx];
+  if (!root) return;
+
+  const key = root.iast.toLowerCase();
+  const custom = DETAILED_DHATU_LESSONS[key];
+  const baseStem = root.iast.replace(/ā$/, "a");
+
+  document.getElementById("lessonRootDeva").textContent = root.deva;
+  document.getElementById("lessonRootIast").textContent = root.iast;
+  document.getElementById("lessonRootGana").textContent = root.gana || (custom ? custom.gana : `Category: ${cat.catName}`);
+  document.getElementById("lessonRootMeaning").textContent = root.meaning;
+
+  const p1Lines = custom ? custom.path1 : [
+    `<strong>1. Root &amp; Class:</strong> Start with <code>${root.deva} (${root.iast})</code> — <em>${root.meaning}</em>.`,
+    `<strong>2. Stem &amp; Vikaraṇa:</strong> Form the present stem (<em>aṅga</em>) and attach active/middle personal endings (<em>tiṅ pratyaya</em>) for person, number, and voice.`,
+    `<strong>3. Tense &amp; Mood Shifts:</strong> Adjust stem grade (<em>guṇa / vṛddhi</em>), augment <code>a-</code> (imperfect), <code>-iṣya-</code> (future), or imperative endings as needed.`
+  ];
+
+  const p2Lines = custom ? custom.path2 : [
+    `<strong>Kṛt Suffixes:</strong> Attach primary suffixes to derive infinitive (<code>-tum</code>), gerund (<code>-tvā / -ya</code>), participle (<code>-ta</code>), and action/agent nouns (<code>-ti, -tṛ, -ana</code>)${root.krtStems ? ` — <em>${root.krtStems}</em>` : ""}.`,
+    `<strong>Sup Case Endings:</strong> Add nominal case endings (<em>vibhakti</em>) for nominative (<code>-ḥ</code>), accusative (<code>-m</code>), instrumental, and other grammatical roles.`
+  ];
+
+  const prefixList = custom ? custom.prefixes : [
+    { prefix: "pra-", form: `pra + ${baseStem}...`, meaning: "forward / forth / commencement" },
+    { prefix: "prati-", form: `prati + ${baseStem}...`, meaning: "back / return / response" },
+    { prefix: "sam-", form: `sam + ${baseStem}...`, meaning: "together / complete synthesis" },
+    { prefix: "vi-", form: `vi + ${baseStem}...`, meaning: "apart / distinct / thorough" }
+  ];
+
+  document.getElementById("lessonPath1Content").innerHTML = p1Lines.map(line => `<p>${line}</p>`).join("");
+  document.getElementById("lessonPath2Content").innerHTML = p2Lines.map(line => `<p>${line}</p>`).join("");
+
+  const btnBox = document.getElementById("lessonPrefixButtons");
+  btnBox.innerHTML = prefixList.map((item, i) => `
+    <button type="button" onclick="selectLessonPrefix(${i})" id="lessonPrefBtn-${i}" class="px-3 py-1.5 rounded-lg bg-cosmic-panel border border-cosmic-border text-xs text-cosmic-gold hover:border-cosmic-cyan">
+      ${item.prefix}
+    </button>
+  `).join("");
+
+  window._activeLessonPrefixes = prefixList;
+  selectLessonPrefix(0);
+
+  document.getElementById("dhatuLessonModal").classList.remove("hidden");
+}
+
+function selectLessonPrefix(idx) {
+  const list = window._activeLessonPrefixes || [];
+  const item = list[idx];
+  if (!item) return;
+
+  list.forEach((_, i) => {
+    const btn = document.getElementById(`lessonPrefBtn-${i}`);
+    if (!btn) return;
+    if (i === idx) {
+      btn.classList.remove("border-cosmic-border", "text-cosmic-gold");
+      btn.classList.add("border-cosmic-cyan", "text-cosmic-cyan", "bg-cosmic-void");
+    } else {
+      btn.classList.remove("border-cosmic-cyan", "text-cosmic-cyan", "bg-cosmic-void");
+      btn.classList.add("border-cosmic-border", "text-cosmic-gold");
+    }
+  });
+
+  document.getElementById("lessonPrefixResult").textContent = `${item.prefix} → ${item.form}`;
+  document.getElementById("lessonPrefixNote").textContent = `Nuance shift: "${item.meaning}" (applying sandhi rules at the prefix–root boundary).`;
+}
+
+function closeDhatuLesson() {
+  document.getElementById("dhatuLessonModal").classList.add("hidden");
+}
+    
    function renderMasterDhatus(dataset) {
   const container = document.getElementById('masterDhatuCategoryList');
   if (dataset.length === 0) {
