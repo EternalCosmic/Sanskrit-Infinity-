@@ -855,51 +855,51 @@
     </footer>
 
   </div>
-<!-- DHĀTU WORD-BUILDING LESSON MODAL -->
-    <div id="dhatuLessonModal" onclick="if(event.target === this) closeDhatuLesson()" class="fixed inset-0 z-50 hidden bg-cosmic-void/85 backdrop-blur-md flex items-center justify-center p-4">
-      <div class="w-full max-w-4xl max-h-[88vh] overflow-y-auto rounded-2xl bg-cosmic-panel border border-cosmic-cyan/50 p-6 shadow-2xl space-y-5 font-mono">
-        <div class="flex items-start justify-between gap-4 border-b border-cosmic-border pb-4">
-          <div>
-            <div class="flex items-center gap-3 flex-wrap">
-              <span id="lessonRootDeva" class="text-3xl font-serif font-bold text-cosmic-cyan">√गम्</span>
-              <span id="lessonRootIast" class="text-lg font-bold text-cosmic-gold">gam</span>
-              <span id="lessonRootGana" class="text-xs px-2.5 py-1 rounded-lg bg-cosmic-void border border-cosmic-border text-emerald-400">Class 1 (Bhvādi) • Parasmaipada</span>
-            </div>
-            <p id="lessonRootMeaning" class="text-sm text-white mt-1">To go / move</p>
-          </div>
-          <button onclick="closeDhatuLesson()" class="px-3 py-1.5 rounded-lg bg-cosmic-void border border-cosmic-border text-slate-300 hover:border-cosmic-cyan hover:text-cosmic-cyan text-xs">
-            ✕ Close
-          </button>
-        </div>
 
-        <p class="text-xs text-slate-300 leading-relaxed font-sans">
-          Building a complete word (<em>pada</em>) from a bare verb root (<em>dhātu</em>) is a step-by-step assembly process into either a conjugated verb (<em>tiṅanta</em>) or a derived noun/adjective/participle (<em>kṛdanta / subanta</em>).
-        </p>
-
-        <!-- Path 1: Tiṅanta -->
-        <div class="rounded-xl bg-cosmic-void border border-cosmic-border p-4 space-y-2">
-          <h3 class="text-sm font-bold text-cosmic-gold">Path 1: Building a Conjugated Verb (Tiṅanta)</h3>
-          <div id="lessonPath1Content" class="text-xs text-slate-200 space-y-1.5 leading-relaxed"></div>
+   <!-- DHĀTU WORD-BUILDING LESSON MODAL -->
+<div id="dhatuLessonModal" onclick="if(event.target === this) closeDhatuLesson()" class="fixed inset-0 z-50 hidden bg-cosmic-void/85 backdrop-blur-md flex items-center justify-center p-4">
+  <div class="w-full max-w-4xl max-h-[88vh] overflow-y-auto rounded-2xl bg-cosmic-panel border border-cosmic-cyan/50 p-6 sm:p-8 shadow-2xl space-y-6 font-mono">
+    <div class="flex items-start justify-between gap-4 border-b border-cosmic-border pb-4">
+      <div>
+        <div class="flex items-center gap-3 flex-wrap">
+          <span id="lessonRootDeva" class="text-4xl font-serif font-bold text-cosmic-cyan">√गम्</span>
+          <span id="lessonRootIast" class="text-2xl font-bold text-cosmic-gold">gam</span>
+          <span id="lessonRootGana" class="text-sm px-3 py-1 rounded-lg bg-cosmic-void border border-cosmic-border text-emerald-400">Class 1 (Bhvādi) • Parasmaipada</span>
         </div>
-
-        <!-- Path 2: Kṛdanta / Subanta -->
-        <div class="rounded-xl bg-cosmic-void border border-cosmic-border p-4 space-y-2">
-          <h3 class="text-sm font-bold text-cosmic-cyan">Path 2: Building Nouns, Participles &amp; Infinitives (Kṛdanta / Subanta)</h3>
-          <div id="lessonPath2Content" class="text-xs text-slate-200 space-y-1.5 leading-relaxed"></div>
-        </div>
-
-        <!-- Path 3: Interactive Upasarga Builder -->
-        <div class="rounded-xl bg-cosmic-void border border-cosmic-magenta/40 p-4 space-y-3">
-          <div class="flex items-center justify-between flex-wrap gap-2">
-            <h3 class="text-sm font-bold text-cosmic-magenta">Path 3: Interactive Upasarga (Prefix) Assembly</h3>
-            <span id="lessonPrefixResult" class="text-xs text-emerald-400 font-bold"></span>
-          </div>
-          <div id="lessonPrefixButtons" class="flex flex-wrap gap-2"></div>
-          <p id="lessonPrefixNote" class="text-xs text-slate-300 leading-relaxed"></p>
-        </div>
+        <p id="lessonRootMeaning" class="text-base sm:text-lg text-white font-semibold mt-1.5">To go / move</p>
       </div>
+      <button onclick="closeDhatuLesson()" class="px-3.5 py-2 rounded-lg bg-cosmic-void border border-cosmic-border text-slate-200 hover:border-cosmic-cyan hover:text-cosmic-cyan text-sm">
+        ✕ Close
+      </button>
     </div>
 
+    <p class="text-sm sm:text-base text-slate-200 leading-relaxed font-sans">
+      Building a complete word (<em>pada</em>) from a bare verb root (<em>dhātu</em>) is a step-by-step assembly process into either a conjugated verb (<em>tiṅanta</em>) or a derived noun/adjective/participle (<em>kṛdanta / subanta</em>).
+    </p>
+
+    <!-- Path 1: Tiṅanta -->
+    <div class="rounded-xl bg-cosmic-void border border-cosmic-border p-5 space-y-2.5">
+      <h3 class="text-base sm:text-lg font-bold text-cosmic-gold">Path 1: Building a Conjugated Verb (Tiṅanta)</h3>
+      <div id="lessonPath1Content" class="text-sm sm:text-base text-white space-y-2 leading-relaxed"></div>
+    </div>
+
+    <!-- Path 2: Kṛdanta / Subanta -->
+    <div class="rounded-xl bg-cosmic-void border border-cosmic-border p-5 space-y-2.5">
+      <h3 class="text-base sm:text-lg font-bold text-cosmic-cyan">Path 2: Building Nouns, Participles &amp; Infinitives (Kṛdanta / Subanta)</h3>
+      <div id="lessonPath2Content" class="text-sm sm:text-base text-white space-y-2 leading-relaxed"></div>
+    </div>
+
+    <!-- Path 3: Interactive Upasarga Builder -->
+    <div class="rounded-xl bg-cosmic-void border border-cosmic-magenta/40 p-5 space-y-3.5">
+      <div class="flex items-center justify-between flex-wrap gap-2">
+        <h3 class="text-base sm:text-lg font-bold text-cosmic-magenta">Path 3: Interactive Upasarga (Prefix) Assembly</h3>
+        <span id="lessonPrefixResult" class="text-sm sm:text-base text-emerald-400 font-bold"></span>
+      </div>
+      <div id="lessonPrefixButtons" class="flex flex-wrap gap-2.5"></div>
+      <p id="lessonPrefixNote" class="text-sm sm:text-base text-white leading-relaxed"></p>
+    </div>
+  </div>
+</div>
   
   <!-- TOAST NOTIFICATION -->
   <div id="cosmicToast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
@@ -1695,11 +1695,11 @@ function openDhatuLesson(catId, rootIdx) {
   document.getElementById("lessonPath2Content").innerHTML = p2Lines.map(line => `<p>${line}</p>`).join("");
 
   const btnBox = document.getElementById("lessonPrefixButtons");
-  btnBox.innerHTML = prefixList.map((item, i) => `
-    <button type="button" onclick="selectLessonPrefix(${i})" id="lessonPrefBtn-${i}" class="px-3 py-1.5 rounded-lg bg-cosmic-panel border border-cosmic-border text-xs text-cosmic-gold hover:border-cosmic-cyan">
-      ${item.prefix}
-    </button>
-  `).join("");
+btnBox.innerHTML = prefixList.map((item, i) => `
+  <button type="button" onclick="selectLessonPrefix(${i})" id="lessonPrefBtn-${i}" class="px-3.5 py-2 rounded-lg bg-cosmic-panel border border-cosmic-border text-sm font-semibold text-cosmic-gold hover:border-cosmic-cyan">
+    ${item.prefix}
+  </button>
+`).join("");
 
   window._activeLessonPrefixes = prefixList;
   selectLessonPrefix(0);
