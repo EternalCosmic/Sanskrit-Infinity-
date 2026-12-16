@@ -862,45 +862,44 @@
     <div class="flex items-start justify-between gap-4 border-b border-cosmic-border pb-4">
       <div>
         <div class="flex items-center gap-3 flex-wrap">
-          <span id="lessonRootDeva" class="text-4xl font-serif font-bold text-cosmic-cyan">√गम्</span>
-          <span id="lessonRootIast" class="text-2xl font-bold text-cosmic-gold">gam</span>
-          <span id="lessonRootGana" class="text-sm px-3 py-1 rounded-lg bg-cosmic-void border border-cosmic-border text-emerald-400">Class 1 (Bhvādi) • Parasmaipada</span>
+          <span id="lessonRootDeva" class="text-4xl sm:text-5xl font-serif font-bold text-cosmic-cyan">√गम्</span>
+          <span id="lessonRootIast" class="text-2xl sm:text-3xl font-bold text-cosmic-gold">gam</span>
+          <span id="lessonRootGana" class="text-sm sm:text-base px-3 py-1 rounded-lg bg-cosmic-void border border-cosmic-border text-emerald-400">Class 1 (Bhvādi) • Parasmaipada</span>
         </div>
-        <p id="lessonRootMeaning" class="text-base sm:text-lg text-white font-semibold mt-1.5">To go / move</p>
+        <p id="lessonRootMeaning" class="text-lg sm:text-xl text-white font-semibold mt-1.5">To go / move</p>
       </div>
-      <button onclick="closeDhatuLesson()" class="px-3.5 py-2 rounded-lg bg-cosmic-void border border-cosmic-border text-slate-200 hover:border-cosmic-cyan hover:text-cosmic-cyan text-sm">
+      <button onclick="closeDhatuLesson()" class="px-3.5 py-2 rounded-lg bg-cosmic-void border border-cosmic-border text-slate-200 hover:border-cosmic-cyan hover:text-cosmic-cyan text-sm sm:text-base">
         ✕ Close
       </button>
     </div>
 
-    <p class="text-sm sm:text-base text-slate-200 leading-relaxed font-sans">
+    <p class="text-base sm:text-lg text-slate-200 leading-relaxed font-sans">
       Building a complete word (<em>pada</em>) from a bare verb root (<em>dhātu</em>) is a step-by-step assembly process into either a conjugated verb (<em>tiṅanta</em>) or a derived noun/adjective/participle (<em>kṛdanta / subanta</em>).
     </p>
 
     <!-- Path 1: Tiṅanta -->
     <div class="rounded-xl bg-cosmic-void border border-cosmic-border p-5 space-y-2.5">
-      <h3 class="text-base sm:text-lg font-bold text-cosmic-gold">Path 1: Building a Conjugated Verb (Tiṅanta)</h3>
-      <div id="lessonPath1Content" class="text-sm sm:text-base text-white space-y-2 leading-relaxed"></div>
+      <h3 class="text-lg sm:text-xl font-bold text-cosmic-gold">Path 1: Building a Conjugated Verb (Tiṅanta)</h3>
+      <div id="lessonPath1Content" class="text-base sm:text-lg text-white space-y-2.5 leading-relaxed"></div>
     </div>
 
     <!-- Path 2: Kṛdanta / Subanta -->
     <div class="rounded-xl bg-cosmic-void border border-cosmic-border p-5 space-y-2.5">
-      <h3 class="text-base sm:text-lg font-bold text-cosmic-cyan">Path 2: Building Nouns, Participles &amp; Infinitives (Kṛdanta / Subanta)</h3>
-      <div id="lessonPath2Content" class="text-sm sm:text-base text-white space-y-2 leading-relaxed"></div>
+      <h3 class="text-lg sm:text-xl font-bold text-cosmic-cyan">Path 2: Building Nouns, Participles &amp; Infinitives (Kṛdanta / Subanta)</h3>
+      <div id="lessonPath2Content" class="text-base sm:text-lg text-white space-y-2.5 leading-relaxed"></div>
     </div>
 
     <!-- Path 3: Interactive Upasarga Builder -->
     <div class="rounded-xl bg-cosmic-void border border-cosmic-magenta/40 p-5 space-y-3.5">
       <div class="flex items-center justify-between flex-wrap gap-2">
-        <h3 class="text-base sm:text-lg font-bold text-cosmic-magenta">Path 3: Interactive Upasarga (Prefix) Assembly</h3>
-        <span id="lessonPrefixResult" class="text-sm sm:text-base text-emerald-400 font-bold"></span>
+        <h3 class="text-lg sm:text-xl font-bold text-cosmic-magenta">Path 3: Interactive Upasarga (Prefix) Assembly</h3>
+        <span id="lessonPrefixResult" class="text-base sm:text-lg text-emerald-400 font-bold"></span>
       </div>
       <div id="lessonPrefixButtons" class="flex flex-wrap gap-2.5"></div>
-      <p id="lessonPrefixNote" class="text-sm sm:text-base text-white leading-relaxed"></p>
+      <p id="lessonPrefixNote" class="text-base sm:text-lg text-white leading-relaxed"></p>
     </div>
   </div>
 </div>
-  
   <!-- TOAST NOTIFICATION -->
   <div id="cosmicToast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
     <div class="px-4 py-3 rounded-xl bg-slate-900 border border-cosmic-cyan text-slate-100 text-xs font-mono shadow-2xl flex items-center space-x-3 glow-cyan">
@@ -1694,9 +1693,9 @@ function openDhatuLesson(catId, rootIdx) {
   document.getElementById("lessonPath1Content").innerHTML = p1Lines.map(line => `<p>${line}</p>`).join("");
   document.getElementById("lessonPath2Content").innerHTML = p2Lines.map(line => `<p>${line}</p>`).join("");
 
-  const btnBox = document.getElementById("lessonPrefixButtons");
+ const btnBox = document.getElementById("lessonPrefixButtons");
 btnBox.innerHTML = prefixList.map((item, i) => `
-  <button type="button" onclick="selectLessonPrefix(${i})" id="lessonPrefBtn-${i}" class="px-3.5 py-2 rounded-lg bg-cosmic-panel border border-cosmic-border text-sm font-semibold text-cosmic-gold hover:border-cosmic-cyan">
+  <button type="button" onclick="selectLessonPrefix(${i})" id="lessonPrefBtn-${i}" class="px-4 py-2 rounded-lg bg-cosmic-panel border border-cosmic-border text-sm sm:text-base font-semibold text-cosmic-gold hover:border-cosmic-cyan">
     ${item.prefix}
   </button>
 `).join("");
