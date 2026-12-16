@@ -1653,8 +1653,8 @@
         <span class="text-sm font-mono text-white">${cat.roots.length} Roots</span>
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-        ${cat.roots.map(r => `
-          <div class="p-4 rounded-xl bg-cosmic-void border border-cosmic-border hover:border-cosmic-cyan transition-all font-mono space-y-2">
+        ${cat.roots.map((r, idx) => `
+          <div onclick="openDhatuLesson('${cat.catId}', ${idx})" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openDhatuLesson('${cat.catId}',${idx});}" class="cursor-pointer p-4 rounded-xl bg-cosmic-void border border-cosmic-border hover:border-cosmic-cyan transition-all font-mono space-y-2">
             <div class="flex items-baseline justify-between gap-2">
               <span class="text-xl font-serif font-bold text-cosmic-cyan">${r.deva}</span>
               ${r.gana ? `<span class="text-xs px-2 py-0.5 rounded bg-cosmic-panel border border-cosmic-border text-cosmic-gold">${r.gana}</span>` : ''}
