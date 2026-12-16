@@ -1592,33 +1592,33 @@
     }
 
     // 1. MASTER DHĀTU MATRIX RENDER & FILTER
-    function renderMasterDhatus(dataset) {
+   function renderMasterDhatus(dataset) {
   const container = document.getElementById('masterDhatuCategoryList');
   if (dataset.length === 0) {
-    container.innerHTML = `<p class="text-sm font-mono text-slate-400 p-4">No matching Dhātus found for your search query.</p>`;
+    container.innerHTML = `<p class="text-sm font-mono text-white p-4">No matching Dhātus found for your search query.</p>`;
     return;
   }
 
   container.innerHTML = dataset.map(cat => `
     <div class="rounded-2xl bg-cosmic-panel/80 border border-cosmic-border p-5 space-y-4 shadow-lg">
-      <div class="flex items-center justify-between border-b border-cosmic-border pb-2.5">
-        <h3 class="text-base font-bold text-cosmic-gold font-mono flex items-center gap-2">
+      <div class="flex items-center justify-between border-b border-cosmic-border pb-3">
+        <h3 class="text-base sm:text-lg font-bold text-cosmic-gold font-mono flex items-center gap-2">
           <i class="fa-solid fa-folder-open text-cosmic-cyan"></i> ${cat.catName}
         </h3>
-        <span class="text-xs font-mono text-slate-400">${cat.roots.length} Roots</span>
+        <span class="text-sm font-mono text-white">${cat.roots.length} Roots</span>
       </div>
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3.5">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
         ${cat.roots.map(r => `
-          <div class="p-3.5 rounded-xl bg-cosmic-void border border-cosmic-border hover:border-cosmic-cyan transition-all font-mono space-y-1.5">
+          <div class="p-4 rounded-xl bg-cosmic-void border border-cosmic-border hover:border-cosmic-cyan transition-all font-mono space-y-2">
             <div class="flex items-baseline justify-between gap-2">
-              <span class="text-lg font-serif font-bold text-cosmic-cyan">${r.deva}</span>
+              <span class="text-xl font-serif font-bold text-cosmic-cyan">${r.deva}</span>
               ${r.gana ? `<span class="text-xs px-2 py-0.5 rounded bg-cosmic-panel border border-cosmic-border text-cosmic-gold">${r.gana}</span>` : ''}
             </div>
-            <span class="text-xs text-cosmic-gold block font-semibold">${r.iast}</span>
-            <span class="text-xs text-slate-200 block leading-snug" title="${r.meaning}">${r.meaning}</span>
-            ${r.krtStems ? `<span class="text-xs text-slate-300 block leading-snug"><strong class="text-slate-100">Kṛt:</strong> ${r.krtStems}</span>` : ''}
-            ${r.upasargas ? `<span class="text-xs text-slate-300 block leading-snug"><strong class="text-cosmic-magenta">Upasargas:</strong> ${r.upasargas}</span>` : ''}
-            ${r.tracks ? `<span class="text-xs text-emerald-400 block pt-0.5 leading-snug">${r.tracks}</span>` : ''}
+            <span class="text-sm text-cosmic-gold block font-semibold">${r.iast}</span>
+            <span class="text-sm text-white block leading-relaxed" title="${r.meaning}">${r.meaning}</span>
+            ${r.krtStems ? `<span class="text-sm text-white block leading-relaxed"><strong class="text-cosmic-cyan">Kṛt:</strong> ${r.krtStems}</span>` : ''}
+            ${r.upasargas ? `<span class="text-sm text-white block leading-relaxed"><strong class="text-cosmic-magenta">Upasargas:</strong> ${r.upasargas}</span>` : ''}
+            ${r.tracks ? `<span class="text-sm text-emerald-400 block pt-0.5 leading-relaxed">${r.tracks}</span>` : ''}
           </div>
         `).join('')}
       </div>
